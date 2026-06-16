@@ -1,5 +1,34 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
+
+void clearScreen() {
+    // Use "cls" for Windows, "clear" for Linux/Mac. Since OS is windows, we use cls.
+    system("cls");
+}
+
+void printHeader() {
+    clearScreen();
+    printf("\n");
+    printf("  =======================================================\n");
+    printf("  ||                                                   ||\n");
+    printf("  ||               WELCOME TO BANQUE MISR              ||\n");
+    printf("  ||                                                   ||\n");
+    printf("  =======================================================\n\n");
+}
+
+void printMenu() {
+    printf("  -------------------------------------------------------\n");
+    printf("  |                  MAIN MENU                          |\n");
+    printf("  -------------------------------------------------------\n");
+    printf("  |  1. Deposit                                         |\n");
+    printf("  |  2. Withdrawal                                      |\n");
+    printf("  |  3. Balance Inquiry                                 |\n");
+    printf("  |  4. Transfer                                        |\n");
+    printf("  |  5. Exit                                            |\n");
+    printf("  -------------------------------------------------------\n");
+    printf("\n  Please select an operation: ");
+}
 
 int getLastDigit(int number) 
 {
@@ -25,159 +54,172 @@ int main()
 {
     int ID, PASS, amount, Money = 0, Num1;
     
-    printf("*****************************************************\n");
-    printf("*****************************************************\n");
-    printf("****************Welcome to Bank Misr*****************\n");
-    printf("*****************************************************\n");
-    printf("*****************************************************\n\n\n");
+    printHeader();
+    printf("  [ Information of your card ]\n\n");
 
-    printf("Information of your card\n");
-
-    printf("Please enter ID: ");
+    printf("  > Please enter ID: ");
     scanf("%d", &ID);
 
-    printf("Please enter Password: ");
+    printf("  > Please enter Password: ");
     scanf("%d", &PASS);
 
     if (PASS != 1234)
     {
         for(int i = 0; i < 3; i++)
         {
-            printf("Incorrect Password. Please enter Password again: ");
+            printf("\n  [!] Incorrect Password.\n");
+            printf("  > Please enter Password again: ");
             scanf("%d", &PASS);
             if(PASS == 1234) {
-                break; // Exit the loop if the password is correct
+                break;
             }
         }
         
-        // If password is still wrong after retries, block the card and exit
         if (PASS != 1234) {
-             printf("Credit card has been blocked\n");
+             printf("\n  [!] Credit card has been blocked. Please contact the bank.\n\n");
+             system("pause");
              return 0; 
         }
     }
         
     do
     {
-        printf("\n\nPlease select the operation\n");
-        printf("1-Deposit\n");
-        printf("2-Withdrawal\n");
-        printf("3-Balance Inquiry\n");
-        printf("4-Transfer\n");
-        printf("5-Exit\n");
-
+        printHeader();
+        printMenu();
         scanf("%d", &Num1);
 
         if (Num1 == 1)
         {
-            printf("Only denominations of 5, 10, 20, 50, 100, and 200 are allowed\n");
-            printf("Please deposit the amount: ");
+            printHeader();
+            printf("  [ DEPOSIT ]\n\n");
+            printf("  * Only denominations of 5, 10, 20, 50, 100, and 200 are allowed.\n\n");
+            printf("  > Please deposit the amount: ");
             scanf("%d", &amount);
 
             int lastDigit = getLastDigit(amount);
             if (lastDigit == 1 || lastDigit == 2 || lastDigit == 3 || lastDigit == 4 || lastDigit == 7 || lastDigit == 6 || lastDigit == 8 || lastDigit == 9)
             {
-                printf("The denomination is not accepted\n");
-                printf("Please take the card.\n");
+                printf("\n  [!] The denomination is not accepted.\n");
+                printf("  [!] Please take the card.\n\n");
+                system("pause");
                 break;
             } 
             else 
             {
                 int Num;
-                printf("Are you sure you want to deposit the amount %d?\n", amount);
-                printf("1-Yes\n");
-                printf("2-No\n");
+                printf("\n  Are you sure you want to deposit the amount %d?\n", amount);
+                printf("  1. Yes\n");
+                printf("  2. No\n");
+                printf("\n  > Your choice: ");
                 scanf("%d", &Num);
+                
                 if (Num == 1)
                 {
-                    printf("Deposit successful.\n\n\n");
+                    printf("\n  [+] Deposit successful.\n\n");
                     Money += amount; 
                 } 
                 else if (Num == 2) 
                 {
-                    printf("Thank you for using Banque Misr.\n");
-                    printf("Please take the card.\n");
+                    printf("\n  Thank you for using Banque Misr.\n");
+                    printf("  Please take the card.\n\n");
+                    system("pause");
                     break;
                 } 
                 else 
                 {
-                    printf("You chose incorrectly.\n");
-                    printf("Please take the card.\n");   
+                    printf("\n  [!] You chose incorrectly.\n");
+                    printf("  [!] Please take the card.\n\n");   
+                    system("pause");
                     break;  
                 }
             }
         }
         else if (Num1 == 2) 
         {
-            printf("Only denominations of 5, 10, 20, 50, 100, and 200 are allowed\n");
-            printf("Please enter the amount to withdraw: ");
+            printHeader();
+            printf("  [ WITHDRAWAL ]\n\n");
+            printf("  * Only denominations of 5, 10, 20, 50, 100, and 200 are allowed.\n\n");
+            printf("  > Please enter the amount to withdraw: ");
             scanf("%d", &amount);
             
             int lastDigit = getLastDigit(amount);
             if (lastDigit == 1 || lastDigit == 2 || lastDigit == 3 || lastDigit == 4 || lastDigit == 7 || lastDigit == 6 || lastDigit == 8 || lastDigit == 9)
             {
-                printf("The amount is incorrect.\n");
-                printf("Please take the card.\n");
+                printf("\n  [!] The amount is incorrect.\n");
+                printf("  [!] Please take the card.\n\n");
+                system("pause");
                 break;
             } 
             else if (amount > Money)
             {
-                printf("\n\nInsufficient funds.\n\n");
+                printf("\n  [!] Insufficient funds.\n\n");
             }
-            else if (amount <= Money) // Fixed from < to <=
+            else if (amount <= Money) 
             {
                 Money = Money - amount;
-                printf("\n\nWithdraw successful.\n\n");
+                printf("\n  [-] Withdraw successful. Please take your cash.\n\n");
             }
         } 
         else if (Num1 == 3) 
         {
-            printf("\n\n\nYou have in your account: %d$\n\n\n", Money);
+            printHeader();
+            printf("  [ BALANCE INQUIRY ]\n\n");
+            printf("  ======================================\n");
+            printf("      Available Balance: %d $\n", Money);
+            printf("  ======================================\n\n");
         } 
         else if (Num1 == 4) 
         {
             int num;
-            
-            printf("Please select the person to whom you want to transfer the amount: \n");
+            printHeader();
+            printf("  [ TRANSFER ]\n\n");
+            printf("  Please select the person to whom you want to transfer:\n");
+            printf("  -------------------------------------------------------\n");
             for(int i = 0; i < 5; i++) {
-                printf("%d-%s \n", i+1, users[i].name);
+                printf("  %d. %s \n", i+1, users[i].name);
             }
+            printf("  -------------------------------------------------------\n");
+            printf("\n  > Your choice: ");
             
             scanf("%d", &num);
             
             if (num >= 1 && num <= 5)
             {
-                printf("Please enter the amount to transfer to %s: ", users[num-1].name);
+                printf("\n  > Please enter the amount to transfer to %s: ", users[num-1].name);
                 scanf("%d", &amount);    
                 
                 if (amount > Money)
                 {
-                    printf("\n\nInsufficient funds.\n\n");
+                    printf("\n  [!] Insufficient funds.\n\n");
                 }
-                else if (amount <= Money) // Fixed from < to <=
+                else if (amount <= Money) 
                 {
                     Money = Money - amount;
-                    printf("\n\nTransfer successful to %s.\n\n", users[num-1].name);
+                    printf("\n  [+] Transfer successful to %s.\n\n", users[num-1].name);
                 }            
             }
             else 
             {
-                printf("You chose incorrectly.\n");
-                printf("Please take the card.\n");
+                printf("\n  [!] You chose incorrectly.\n");
+                printf("  [!] Please take the card.\n\n");
+                system("pause");
                 break;
             }
         }
         else if (Num1 == 5)
         {
-            printf("Exiting the program.\n");
+            printf("\n  Thank you for using Banque Misr! Exiting the program.\n\n");
             break;
         }
         else 
         {
-            printf("You chose incorrectly.\n");
-            printf("Please take the card.\n");
+            printf("\n  [!] You chose incorrectly.\n");
+            printf("  [!] Please take the card.\n\n");
+            system("pause");
             break;
         }
+        
+        system("pause"); // Wait before refreshing screen
     } while (1); 
 
     return 0;
