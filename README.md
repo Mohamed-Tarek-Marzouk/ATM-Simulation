@@ -1,4 +1,4 @@
-# Banque Misr ATM System
+# ATM Simulation
 
 A comprehensive Console-based ATM Management System written in C. This project simulates a real-world ATM environment, featuring robust user authentication, persistent file storage for balances, and an integrated Admin Panel.
 
