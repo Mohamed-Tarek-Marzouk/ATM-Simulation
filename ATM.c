@@ -5,22 +5,31 @@ int getLastDigit(int number)
 {
     return number % 10;
 }
-struct Transfer 
-{
-	char name[50];
-	int ID;
-	
-	
+
+// Struct to hold user data
+struct User {
+    char name[50];
+    int ID;
 };
 
-void main(void) 
+// Global array of users we can transfer to
+struct User users[5] = {
+    {"Kareem", 2222},
+    {"Ameer", 1111},
+    {"Mohamed", 4321},
+    {"Ahmed", 1234},
+    {"Saher", 0000}
+};
+
+int main() 
 {
-    int ID, PASS, mon, Money = 0,Num1;
-	printf("*****************************************************\n");
-	printf("*****************************************************\n");
+    int ID, PASS, amount, Money = 0, Num1;
+    
+    printf("*****************************************************\n");
+    printf("*****************************************************\n");
     printf("****************Welcome to Bank Misr*****************\n");
-	printf("*****************************************************\n");
-	printf("*****************************************************\n\n\n");
+    printf("*****************************************************\n");
+    printf("*****************************************************\n\n\n");
 
     printf("Information of your card\n");
 
@@ -30,19 +39,26 @@ void main(void)
     printf("Please enter Password: ");
     scanf("%d", &PASS);
 
-    if (PASS != 1234 )
-	{
-		for(int i=0;i<3;i++)
-		{
-			printf("Please enter Password: ");
-			scanf("%d", &PASS);
-		}
-		 printf("Credit card has been charged\n");
-	}
+    if (PASS != 1234)
+    {
+        for(int i = 0; i < 3; i++)
+        {
+            printf("Incorrect Password. Please enter Password again: ");
+            scanf("%d", &PASS);
+            if(PASS == 1234) {
+                break; // Exit the loop if the password is correct
+            }
+        }
         
-	else{
+        // If password is still wrong after retries, block the card and exit
+        if (PASS != 1234) {
+             printf("Credit card has been blocked\n");
+             return 0; 
+        }
+    }
+        
     do
-	{
+    {
         printf("\n\nPlease select the operation\n");
         printf("1-Deposit\n");
         printf("2-Withdrawal\n");
@@ -53,203 +69,116 @@ void main(void)
         scanf("%d", &Num1);
 
         if (Num1 == 1)
-		{
+        {
             printf("Only denominations of 5, 10, 20, 50, 100, and 200 are allowed\n");
             printf("Please deposit the amount: ");
-            scanf("%d", &mon);
+            scanf("%d", &amount);
 
-            int lastDigit = getLastDigit(mon);
-            if (lastDigit == 1 || lastDigit == 2 || lastDigit == 3 || lastDigit == 4|| lastDigit == 7|| lastDigit == 6|| lastDigit == 8|| lastDigit == 9)
-			{
+            int lastDigit = getLastDigit(amount);
+            if (lastDigit == 1 || lastDigit == 2 || lastDigit == 3 || lastDigit == 4 || lastDigit == 7 || lastDigit == 6 || lastDigit == 8 || lastDigit == 9)
+            {
                 printf("The denomination is not accepted\n");
                 printf("Please take the card.\n");
-				 break;
+                break;
             } 
-			else 
-			{
+            else 
+            {
                 int Num;
-                printf("Are you sure you want to deposit the amount %d?\n", mon);
+                printf("Are you sure you want to deposit the amount %d?\n", amount);
                 printf("1-Yes\n");
                 printf("2-No\n");
                 scanf("%d", &Num);
                 if (Num == 1)
-				{
+                {
                     printf("Deposit successful.\n\n\n");
-                    Money += mon; 
+                    Money += amount; 
                 } 
-				else if (Num == 2) 
-				{
+                else if (Num == 2) 
+                {
                     printf("Thank you for using Banque Misr.\n");
                     printf("Please take the card.\n");
-				break;
+                    break;
                 } 
-				else 
-				{
+                else 
+                {
                     printf("You chose incorrectly.\n");
                     printf("Please take the card.\n");   
-				break;  
+                    break;  
                 }
             }
         }
-		else if (Num1 == 2) 
-		{
-			int mon;
-			  printf("Only denominations of 5, 10, 20, 50, 100, and 200 are allowed\n");
-
-			printf("Please enter the amount to withdraw.");
-			scanf("%d",&mon);
-				int lastDigit = getLastDigit(mon);
-            if (lastDigit == 1 || lastDigit == 2 || lastDigit == 3 || lastDigit == 4|| lastDigit == 7|| lastDigit == 6|| lastDigit == 8|| lastDigit == 9)
-			{
+        else if (Num1 == 2) 
+        {
+            printf("Only denominations of 5, 10, 20, 50, 100, and 200 are allowed\n");
+            printf("Please enter the amount to withdraw: ");
+            scanf("%d", &amount);
+            
+            int lastDigit = getLastDigit(amount);
+            if (lastDigit == 1 || lastDigit == 2 || lastDigit == 3 || lastDigit == 4 || lastDigit == 7 || lastDigit == 6 || lastDigit == 8 || lastDigit == 9)
+            {
                 printf("The amount is incorrect.\n");
                 printf("Please take the card.\n");
-				 break;
+                break;
             } 
-			
-			else if (mon>Money)
-			{
-				printf("\n\nInsufficient funds.\n\n");
-			}
-			else if (mon<Money)
-			{
-				Money=Money-mon;
-				 printf("\n\n withdraw successful.\n\n");
-			}
-		} 
-		else if (Num1 == 3) 
-		{
+            else if (amount > Money)
+            {
+                printf("\n\nInsufficient funds.\n\n");
+            }
+            else if (amount <= Money) // Fixed from < to <=
+            {
+                Money = Money - amount;
+                printf("\n\nWithdraw successful.\n\n");
+            }
+        } 
+        else if (Num1 == 3) 
+        {
             printf("\n\n\nYou have in your account: %d$\n\n\n", Money);
         } 
-		else if (Num1 == 4) 
-		{
-			int num;
-			char mon;
-            struct Transfer ahmed;
-			struct Transfer mohamed;
-			struct Transfer saher;
-			struct Transfer ameer;
-			struct Transfer kareem;
-
-			strcpy(ahmed.name, "Ahmed");
-			ahmed.ID = 1234;
-			strcpy(mohamed.name, "Mohamed");
-			mohamed.ID = 4321;
-			strcpy(saher.name, "Saher");
-			saher.ID = 0000;
-			strcpy(ameer.name, "Ameer");
-			ameer.ID = 1111;
-			strcpy(kareem.name, "Kareem");
-			kareem.ID = 2222;
-
-			printf("Please select the person to whom you want to transfer the amount. ");
-			printf("1-Kareem \n");
-			printf("2-Ameer \n");
-			printf("3-Mohamed \n");
-			printf("4-Ahmed \n");
-			printf("5-Saher \n");
-			
-			scanf("%d",&num);
-			
-			
-			if (num==1)
-			{
-            printf("Please enter the amount to transfer.");
-			scanf("%ch",&mon);	
-			 if (mon>Money)
-			{
-				printf("\n\n Insufficient funds.\n\n");
-			}
-			else if (mon<Money)
-			{
-				Money=Money-mon;
-				 printf("\n\n transfer successful.\n\n");
-			}			
-			}
-		else if (num==2)
-			{
-            printf("Please enter the amount to transfer.");
-			scanf("%ch",&mon);	
-			 if (mon>Money)
-			{
-				printf("\n\n Insufficient funds.\n\n");
-			}
-			else if (mon<Money)
-			{
-				Money=Money-mon;
-				 printf("\n\n transfer successful.\n\n");
-			}			
-			}
-		else if (num==3)
-			{
-            printf("Please enter the amount to transfer.");
-			scanf("%ch",&mon);	
-			 if (mon>Money)
-			{
-				printf("\n\n Insufficient funds.\n\n");
-			}
-			else if (mon<Money)
-			{
-				Money=Money-mon;
-				 printf("\n\n transfer successful.\n\n");
-			}			
-			}
-		else if (num==4)
-			{
-            printf("Please enter the amount to transfer.");
-			scanf("%ch",&mon);	
-			 if (mon>Money)
-			{
-				printf("\n\n Insufficient funds.\n\n");
-			}
-			else if (mon<Money)
-			{
-				Money=Money-mon;
-				 printf("\n\n transfer successful.\n\n");
-			}			
-			}
-			else if (num==5)
-			{
-            printf("Please enter the amount to transfer.");
-			scanf("%ch",&mon);	
-		 if (mon>Money)
-			{
-				printf("\n\n Insufficient funds.\n\n");
-			}
-		else if (mon<Money)
-			{
-				Money=Money-mon;
-				 printf("\n\n transfer successful.\n\n");
-			}			
-			}
-			else 
-			{
-				printf("You chose incorrectly.\n");
-				printf("Please take the card.\n");
-				break;
-				
-			}
-		
-    }
-	else if (Num1 == 5)
-			{
+        else if (Num1 == 4) 
+        {
+            int num;
+            
+            printf("Please select the person to whom you want to transfer the amount: \n");
+            for(int i = 0; i < 5; i++) {
+                printf("%d-%s \n", i+1, users[i].name);
+            }
+            
+            scanf("%d", &num);
+            
+            if (num >= 1 && num <= 5)
+            {
+                printf("Please enter the amount to transfer to %s: ", users[num-1].name);
+                scanf("%d", &amount);    
+                
+                if (amount > Money)
+                {
+                    printf("\n\nInsufficient funds.\n\n");
+                }
+                else if (amount <= Money) // Fixed from < to <=
+                {
+                    Money = Money - amount;
+                    printf("\n\nTransfer successful to %s.\n\n", users[num-1].name);
+                }            
+            }
+            else 
+            {
+                printf("You chose incorrectly.\n");
+                printf("Please take the card.\n");
+                break;
+            }
+        }
+        else if (Num1 == 5)
+        {
             printf("Exiting the program.\n");
-				 break;
-			}
-		else 
-			{
-				printf("You chose incorrectly.\n");
-				printf("Please take the card.\n");
-				break;
-				
-			}
-	
+            break;
+        }
+        else 
+        {
+            printf("You chose incorrectly.\n");
+            printf("Please take the card.\n");
+            break;
+        }
+    } while (1); 
 
+    return 0;
 }
-
- while (1); 
-	}
-        
-    }
-
-    
-
